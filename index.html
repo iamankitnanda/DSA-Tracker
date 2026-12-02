@@ -1,499 +1,249 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CampusKart | Student Marketplace</title>
-<style>
-:root{
- --bg:#0d1913;--panel:#14251b;--panel2:#1b3023;
- --green:#245c3d;--lime:#c6d94a;--soft:#e4edaa;
- --text:#f2f5e9;--muted:#a5b4a5;--border:#304938;
- --success:#64d69b;--danger:#ff7777;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-header{position:sticky;top:0;z-index:10;background:#101e16;border-bottom:1px solid var(--border)}
-nav{max-width:1150px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
-.logo span{color:var(--lime)}
-.nav-actions{display:flex;gap:8px;flex-wrap:wrap}
-.container{max-width:1150px;margin:auto;padding:25px 20px}
-.btn{background:var(--lime);color:#18220e;border:0;border-radius:8px;padding:11px 16px;font-weight:bold}
-.btn:hover{filter:brightness(1.08)}
-.outline{background:transparent;color:var(--lime);border:1px solid var(--lime)}
-.danger{background:#713c36;color:white}
-.secondary{background:#294331;color:white}
-button:disabled{opacity:.45;cursor:not-allowed}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:19px}
-.hero{padding:55px 0 40px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
-.hero h1{font-size:clamp(36px,6vw,65px);line-height:1.1}
-.hero h1 span{color:var(--lime)}
-.hero p{color:var(--muted);line-height:1.8;margin:18px 0}
-.hero-art{border:1px solid #668044;background:linear-gradient(140deg,#294b32,#17271d);border-radius:20px;padding:45px 20px;text-align:center}
-.hero-art .symbol{font-size:75px;color:var(--lime)}
-.section{margin:30px 0}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.service{display:flex;flex-direction:column;gap:11px}
-.service p{color:var(--muted);font-size:14px;line-height:1.6}
-.price{font-size:24px;font-weight:bold;color:var(--lime)}
-.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#293c27;color:var(--soft);font-size:12px}
-.muted{color:var(--muted)}
-input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text);margin:7px 0 14px}
-textarea{min-height:85px;resize:vertical}
-label{font-size:13px;color:var(--muted)}
-.search{display:grid;grid-template-columns:1fr 190px;gap:10px}
-.search input,.search select{margin:0}
-.modal{position:fixed;inset:0;z-index:30;background:#000b;display:flex;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
-.modal-box{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:24px;width:100%;max-width:460px;margin:auto}
-.modal-head{display:flex;justify-content:space-between;margin-bottom:20px}
-.close{background:none;color:var(--text);border:0;font-size:26px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.tabs button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px}
-.tabs button.active{background:var(--lime);color:#17220e}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
-.stat strong{display:block;font-size:27px;color:var(--lime);margin-bottom:5px}
-.order{padding:16px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
-.order p{font-size:13px;color:var(--muted);margin:6px 0}
-.status{display:inline-block;padding:6px 10px;border-radius:20px;background:#293c27;color:var(--success);font-size:12px}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.actions button{font-size:12px;padding:8px 10px}
-.empty{text-align:center;padding:35px;color:var(--muted)}
-footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--border);margin-top:50px}
-#toast{position:fixed;bottom:20px;right:20px;background:var(--lime);color:#17220e;padding:13px 19px;border-radius:9px;z-index:60;display:none;font-weight:bold;max-width:90%}
-.small{font-size:12px}
-hr{border:0;border-top:1px solid var(--border);margin:16px 0}
-@media(max-width:750px){
- .hero{grid-template-columns:1fr;padding-top:35px}
- .grid{grid-template-columns:repeat(2,1fr)}
- .stats{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:520px){
- nav{flex-direction:column}
- .grid{grid-template-columns:1fr}
- .search{grid-template-columns:1fr}
- .container{padding:18px 14px}
- .stats{grid-template-columns:1fr 1fr}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geofencing Beep Test</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px 14px;
+      font-family: Arial, sans-serif; background: #f3f6fb; color: #172033;
+      display: flex; justify-content: center; align-items: flex-start;
+    }
+    .app {
+      width: 100%; max-width: 480px; background: white; padding: 24px;
+      border-radius: 18px; box-shadow: 0 8px 28px rgba(20,35,60,.09);
+    }
+    h1 { margin: 0 0 8px; font-size: 25px; }
+    .sub { color: #657086; margin: 0 0 22px; line-height: 1.45; }
+    .field { margin: 16px 0; }
+    label { display: block; font-weight: 700; margin-bottom: 8px; }
+    input {
+      width: 100%; padding: 12px; border: 1px solid #ccd4e0;
+      border-radius: 10px; font-size: 16px;
+    }
+    button {
+      width: 100%; border: 0; border-radius: 10px; padding: 13px 15px;
+      font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 9px;
+      background: #2457d6; color: white;
+    }
+    button.secondary { background: #e9eef8; color: #1c2d50; }
+    button.stop { background: #b42318; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .status {
+      margin: 20px 0 12px; padding: 18px; border-radius: 13px;
+      text-align: center; background: #eef2f7; font-weight: 700;
+    }
+    .status.inside { background: #e8f8ee; color: #137333; }
+    .status.outside { background: #fff0ef; color: #b42318; }
+    .status.waiting { background: #eef2f7; color: #344054; }
+    .big { font-size: 23px; display: block; margin-bottom: 5px; }
+    .details {
+      background: #f7f9fc; border-radius: 12px; padding: 13px;
+      line-height: 1.8; font-size: 14px; overflow-wrap: anywhere;
+    }
+    .note { color: #657086; font-size: 12px; line-height: 1.5; margin-top: 16px; }
+    #message { min-height: 20px; color: #9a3412; font-size: 13px; margin-top: 10px; }
+  </style>
 </head>
 <body>
+  <main class="app">
+    <h1>📍 Geofencing Beep Test</h1>
+    <p class="sub">Set a centre point, choose a radius, and check whether your phone is inside the virtual boundary.</p>
 
-<header>
-<nav>
- <div class="logo">Campus<span>Kart.</span></div>
- <div class="nav-actions">
-  <button class="btn outline" onclick="home()">Home</button>
-  <button class="btn outline" onclick="dashboard()">Dashboard</button>
-  <button class="btn" id="authBtn" onclick="authAction()">Login / Join</button>
- </div>
-</nav>
-</header>
+    <div class="field">
+      <label for="radius">Allowed radius (metres)</label>
+      <input id="radius" type="number" min="5" max="5000" value="30">
+    </div>
 
-<main id="homePage" class="container">
- <section class="hero">
-  <div>
-   <span class="tag">STUDENT POWERED MARKETPLACE</span>
-   <h1 style="margin-top:17px">Your Skills.<br><span>Your Campus.</span></h1>
-   <p>Find talented students, offer your services, negotiate prices and earn through your skills. Welcome to a better campus economy.</p>
-   <button class="btn" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">Explore Services →</button>
-   <button class="btn outline" onclick="openAuth()">Join CampusKart</button>
-  </div>
-  <div class="hero-art">
-   <div class="symbol">✦</div>
-   <h2>CampusKart</h2>
-   <p class="muted">Skills meet opportunity.</p>
-  </div>
- </section>
+    <button id="setLocation">Set my current location as the centre</button>
+    <button id="start" disabled>Start location tracking</button>
+    <button id="stop" class="stop" disabled>Stop tracking</button>
+    <button id="testSound" class="secondary">Test beep sound</button>
 
- <section class="section">
-  <h2>How it works</h2>
-  <div class="grid" style="margin-top:15px">
-   <div class="card"><h3>01. Join</h3><p class="muted">Create your student account as a worker or customer.</p></div>
-   <div class="card"><h3>02. Connect</h3><p class="muted">Find services and contact workers through WhatsApp.</p></div>
-   <div class="card"><h3>03. Deal</h3><p class="muted">Negotiate, complete orders and test payments.</p></div>
-  </div>
- </section>
+    <section id="status" class="status waiting" aria-live="polite">
+      <span class="big">Not started</span>
+      Set the centre location first.
+    </section>
 
- <section class="section" id="market">
-  <div class="section-head">
-   <h2>Marketplace</h2>
-   <span class="muted" id="count"></span>
-  </div>
-  <div class="search">
-   <input id="search" placeholder="Search services..." oninput="renderServices()">
-   <select id="filter" onchange="renderServices()">
-    <option value="">All categories</option>
-    <option>Academic Help</option><option>Design</option>
-    <option>Technology</option><option>Photography</option>
-    <option>Writing</option><option>Other</option>
-   </select>
-  </div>
-  <div class="grid section" id="services"></div>
- </section>
-</main>
-
-<main id="dashboardPage" class="container hidden">
- <h1>My <span style="color:var(--lime)">Dashboard</span></h1>
- <p class="muted" id="welcome"></p>
- <div class="stats">
-  <div class="card stat"><strong id="s1">0</strong>My Orders</div>
-  <div class="card stat"><strong id="s2">0</strong>My Sales</div>
-  <div class="card stat"><strong id="s3">0</strong>My Services</div>
- </div>
- <div class="tabs">
-  <button class="active" onclick="tab('orders',this)">My Orders</button>
-  <button onclick="tab('sales',this)">Worker Orders</button>
-  <button onclick="tab('services',this)">My Services</button>
-  <button onclick="tab('profile',this)">My Profile</button>
- </div>
- <div id="dashContent" class="card"></div>
-</main>
-
-<footer>
- <div class="logo">Campus<span>Kart.</span></div>
- <p>Empowering students, one service at a time.</p>
- <p class="small">Local testing edition · 2026</p>
-</footer>
-
-<!-- AUTH -->
-<div id="authModal" class="modal hidden">
- <div class="modal-box">
-  <div class="modal-head"><h2 id="authTitle">Create Account</h2><button class="close" onclick="closeModal('authModal')">×</button></div>
-  <form id="authForm">
-   <div id="registerFields">
-    <label>Full name</label><input id="name" required placeholder="Your name">
-    <label>College</label><input id="college" required placeholder="College name">
-    <label>Phone number (WhatsApp)</label><input id="phone" required type="tel" placeholder="91XXXXXXXXXX">
-    <label>Account type</label>
-    <select id="role"><option value="worker">Worker – I offer services</option><option value="customer">Customer – I need services</option></select>
-   </div>
-   <label>Email</label><input id="email" type="email" required placeholder="you@example.com">
-   <label>Password</label><input id="password" type="password" required minlength="4" placeholder="At least 4 characters">
-   <button class="btn" id="authSubmit" style="width:100%">Create Account</button>
-  </form>
-  <p class="muted small" style="margin-top:16px"><span id="switchText">Already registered?</span> <a href="#" style="color:var(--lime)" onclick="switchAuth(event)">Login here</a></p>
-  <p class="muted small" style="margin-top:12px">Testing only: use dummy details. This local version does not securely protect passwords.</p>
- </div>
-</div>
-
-<!-- SERVICE FORM -->
-<div id="serviceModal" class="modal hidden">
- <div class="modal-box">
-  <div class="modal-head"><h2>Publish a Service</h2><button class="close" onclick="closeModal('serviceModal')">×</button></div>
-  <form id="serviceForm">
-   <label>Service title</label><input id="stitle" required placeholder="e.g. Website Design">
-   <label>Category</label>
-   <select id="scat"><option>Academic Help</option><option>Design</option><option>Technology</option><option>Photography</option><option>Writing</option><option>Other</option></select>
-   <label>Description</label><textarea id="sdesc" required placeholder="Describe what you offer"></textarea>
-   <label>Starting price (₹)</label><input id="sprice" type="number" min="1" required>
-   <label>WhatsApp number with country code</label><input id="sphone" type="tel" required placeholder="91XXXXXXXXXX">
-   <button class="btn" style="width:100%">Publish Service</button>
-  </form>
- </div>
-</div>
-
-<!-- BOOK -->
-<div id="bookModal" class="modal hidden">
- <div class="modal-box">
-  <div class="modal-head"><h2>Request a Deal</h2><button class="close" onclick="closeModal('bookModal')">×</button></div>
-  <form id="bookForm">
-   <input id="bookId" type="hidden">
-   <label>Describe your requirements</label><textarea id="requirements" required></textarea>
-   <label>Your offer price (₹)</label><input id="offer" type="number" min="1" required>
-   <button class="btn" style="width:100%">Send Deal Request</button>
-  </form>
- </div>
-</div>
-
-<div id="toast"></div>
+    <div class="details">
+      <div><strong>Centre latitude:</strong> <span id="centerLat">—</span></div>
+      <div><strong>Centre longitude:</strong> <span id="centerLon">—</span></div>
+      <div><strong>Your distance:</strong> <span id="distance">—</span></div>
+      <div><strong>GPS accuracy:</strong> <span id="accuracy">—</span></div>
+      <div><strong>Allowed radius:</strong> <span id="shownRadius">30 m</span></div>
+    </div>
+    <div id="message"></div>
+    <p class="note">
+      Keep this page open while testing. Location access generally requires HTTPS
+      (or localhost) and your permission. GPS can be less accurate indoors.
+      A beep plays when the phone enters the allowed area; it will not beep
+      continuously while you remain inside.
+    </p>
+  </main>
 
 <script>
-// ============== STORAGE ==============
-const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let users=read("ck2_users"),services=read("ck2_services"),orders=read("ck2_orders"),payments=read("ck2_payments");
-let me=read("ck2_me",null),authMode="register";
+  let centre = null;
+  let watchId = null;
+  let wasInside = null;
+  let audioContext = null;
 
-function persist(){
- write("ck2_users",users);write("ck2_services",services);
- write("ck2_orders",orders);write("ck2_payments",payments);
-}
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function toast(msg){
- const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
- clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display="none",2800);
-}
-function closeModal(id){document.getElementById(id).classList.add("hidden")}
-function openModal(id){document.getElementById(id).classList.remove("hidden")}
-function home(){
- document.getElementById("homePage").classList.remove("hidden");
- document.getElementById("dashboardPage").classList.add("hidden");
- window.scrollTo(0,0);
-}
+  const $ = id => document.getElementById(id);
+  const statusBox = $('status');
 
-// ============== AUTH ==============
-function openAuth(mode="register"){
- authMode=mode;updateAuthUI();openModal("authModal");
-}
-function authAction(){if(me)logout();else openAuth()}
-function switchAuth(e){
- e.preventDefault();authMode=authMode==="register"?"login":"register";updateAuthUI();
-}
-function updateAuthUI(){
- const reg=authMode==="register";
- document.getElementById("authTitle").textContent=reg?"Create Student Account":"Welcome Back";
- document.getElementById("authSubmit").textContent=reg?"Create Account":"Login";
- document.getElementById("registerFields").classList.toggle("hidden",!reg);
- document.querySelectorAll("#registerFields input,#role").forEach(x=>x.required=reg);
- document.getElementById("name").required=reg;
- document.getElementById("college").required=reg;
- document.getElementById("phone").required=reg;
- document.getElementById("switchText").textContent=reg?"Already registered?":"New to CampusKart?";
- document.querySelector("#switchText + a").textContent=reg?"Login here":"Create account";
-}
-document.getElementById("authForm").addEventListener("submit",e=>{
- e.preventDefault();
- const email=document.getElementById("email").value.trim().toLowerCase();
- const password=document.getElementById("password").value;
- if(authMode==="register"){
-  if(users.some(u=>u.email===email)){toast("Email already registered. Login instead.");return}
-  const phone=document.getElementById("phone").value.replace(/\D/g,"");
-  if(phone.length<10||phone.length>15){toast("Enter a valid phone number with country code.");return}
-  me={id:Date.now(),name:document.getElementById("name").value.trim(),
-   college:document.getElementById("college").value.trim(),phone,
-   role:document.getElementById("role").value,email,password};
-  users.push(me);
-  toast("Account created!");
- }else{
-  me=users.find(u=>u.email===email&&u.password===password);
-  if(!me){toast("Incorrect email or password.");return}
-  toast("Welcome back!");
- }
- persist();write("ck2_me",me);closeModal("authModal");updateNav();renderServices();
-});
-function logout(){
- me=null;localStorage.removeItem("ck2_me");updateNav();home();toast("Logged out.");
-}
-function updateNav(){
- document.getElementById("authBtn").textContent=me?"Logout":"Login / Join";
-}
+  function showStatus(kind, title, detail) {
+    statusBox.className = 'status ' + kind;
+    statusBox.innerHTML = '<span class="big"></span>' + detail;
+    statusBox.querySelector('.big').textContent = title;
+  }
 
-// ============== MARKETPLACE ==============
-function renderServices(){
- const q=document.getElementById("search").value.toLowerCase();
- const cat=document.getElementById("filter").value;
- const list=services.filter(s=>(!cat||s.category===cat)&&
- (s.title+" "+s.description+" "+s.workerName).toLowerCase().includes(q));
- document.getElementById("count").textContent=list.length+" services";
- const box=document.getElementById("services");
- if(!list.length){box.innerHTML='<div class="empty">No services yet. Be the first worker to publish one!</div>';return}
- box.innerHTML=list.map(s=>`
- <div class="card service">
-  <span class="tag">${safe(s.category)}</span>
-  <h3>${safe(s.title)}</h3>
-  <p>${safe(s.description)}</p>
-  <p>Worker: <b>${safe(s.workerName)}</b></p>
-  <p class="muted">${safe(s.college)}</p>
-  <div class="price">₹${Number(s.price)}</div>
-  <button class="btn" onclick="book(${s.id})">Request Deal</button>
-  <button class="btn outline" onclick="whatsapp(${s.id})">WhatsApp Worker</button>
- </div>`).join("");
-}
-function publish(){
- if(!me){toast("Register or login as a worker first.");openAuth();return}
- if(me.role!=="worker"){toast("Only worker accounts can publish services.");return}
- document.getElementById("sphone").value=me.phone;
- openModal("serviceModal");
-}
-document.getElementById("serviceForm").addEventListener("submit",e=>{
- e.preventDefault();
- if(!me||me.role!=="worker")return;
- const phone=document.getElementById("sphone").value.replace(/\D/g,"");
- if(phone.length<10||phone.length>15){toast("Enter a valid WhatsApp number.");return}
- services.unshift({id:Date.now(),workerId:me.id,workerName:me.name,
- college:me.college,phone,title:document.getElementById("stitle").value.trim(),
- category:document.getElementById("scat").value,
- description:document.getElementById("sdesc").value.trim(),
- price:Number(document.getElementById("sprice").value)});
- persist();closeModal("serviceModal");renderServices();toast("Service published!");
-});
-function whatsapp(id){
- const s=services.find(x=>x.id===id);if(!s)return;
- const msg=encodeURIComponent("Hello "+s.workerName+", I found your service "+s.title+" on CampusKart. Can we discuss?");
- window.open("https://wa.me/"+s.phone+"?text="+msg,"_blank","noopener");
-}
+  function getRadius() {
+    const value = Number($('radius').value);
+    if (!Number.isFinite(value) || value < 5 || value > 5000) {
+      throw new Error('Please enter a radius between 5 and 5000 metres.');
+    }
+    return value;
+  }
 
-// ============== BOOKING ==============
-function book(id){
- if(!me){toast("Login as a customer first.");openAuth();return}
- if(me.role!=="customer"){toast("Use a customer account to book services.");return}
- const s=services.find(x=>x.id===id);if(!s)return;
- if(s.workerId===me.id){toast("You cannot book your own service.");return}
- document.getElementById("bookId").value=id;
- document.getElementById("offer").value=s.price;
- document.getElementById("requirements").value="";
- openModal("bookModal");
-}
-document.getElementById("bookForm").addEventListener("submit",e=>{
- e.preventDefault();
- const s=services.find(x=>x.id===Number(document.getElementById("bookId").value));
- const price=Number(document.getElementById("offer").value);
- if(!s||!Number.isFinite(price)||price<=0)return;
- orders.unshift({id:Date.now(),serviceId:s.id,title:s.title,
- workerId:s.workerId,workerName:s.workerName,customerId:me.id,
- customerName:me.name,price,requirements:document.getElementById("requirements").value,
- status:"Pending",payment:"Unpaid",date:new Date().toLocaleString(),
- counterPrice:null});
- persist();closeModal("bookModal");toast("Deal request sent to worker!");dashboard();
-});
+  function beep() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        $('message').textContent = 'This browser does not support the beep sound.';
+        return;
+      }
+      audioContext = audioContext || new AudioCtx();
+      if (audioContext.state === 'suspended') audioContext.resume();
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.value = 880;
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.22, audioContext.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.28);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 0.30);
+    } catch (e) {
+      $('message').textContent = 'Could not play sound. Try the Test beep button once.';
+    }
+  }
 
-// ============== DASHBOARD ==============
-function dashboard(){
- if(!me){toast("Please login first.");openAuth();return}
- document.getElementById("homePage").classList.add("hidden");
- document.getElementById("dashboardPage").classList.remove("hidden");
- document.getElementById("welcome").textContent="Welcome, "+me.name+" · "+me.role.toUpperCase();
- const mine=orders.filter(o=>o.customerId===me.id);
- const sales=orders.filter(o=>o.workerId===me.id);
- document.getElementById("s1").textContent=mine.length;
- document.getElementById("s2").textContent=sales.length;
- document.getElementById("s3").textContent=services.filter(s=>s.workerId===me.id).length;
- tab(me.role==="worker"?"sales":"orders",document.querySelector(".tabs button:nth-child("+(me.role==="worker"?2:1)+")"));
-}
-function tab(which,btn){
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- const box=document.getElementById("dashContent");
- if(which==="orders")customerOrders(box);
- if(which==="sales")workerOrders(box);
- if(which==="services")myServices(box);
- if(which==="profile")profile(box);
-}
-function customerOrders(box){
- const list=orders.filter(o=>o.customerId===me.id);
- box.innerHTML="<h2>My Orders</h2>"+(list.length?list.map(o=>`
- <div class="order"><div><h3>${safe(o.title)}</h3>
- <p>Worker: ${safe(o.workerName)} · ₹${o.price}</p>
- <p>${safe(o.date)}</p><p>Requirements: ${safe(o.requirements)}</p>
- <span class="status">${safe(o.status)}</span>
- <p>Payment: ${safe(o.payment)}</p>
- ${o.counterPrice?`<p>Worker's counter offer: ₹${o.counterPrice}</p>`:""}
- </div><div class="actions">
- ${o.counterPrice&&o.status==="Negotiation"?`<button class="btn" onclick="acceptCounter(${o.id})">Accept offer</button>`:""}
- ${o.status==="Completed"&&o.payment==="Unpaid"?`<button class="btn" onclick="payment(${o.id})">Test Payment</button>`:""}
- ${o.payment==="Paid"?`<button class="btn outline" onclick="receipt(${o.id})">Download Receipt</button>`:""}
- </div></div>`).join(""):'<div class="empty">No bookings yet. Explore the marketplace!</div>');
-}
-function workerOrders(box){
- const list=orders.filter(o=>o.workerId===me.id);
- box.innerHTML="<h2>Incoming Deals</h2>"+(list.length?list.map(o=>`
- <div class="order"><div><h3>${safe(o.title)}</h3>
- <p>Customer: ${safe(o.customerName)}</p>
- <p>Offer: ₹${o.price}</p>
- <p>Requirements: ${safe(o.requirements)}</p>
- <span class="status">${safe(o.status)}</span>
- <p>Payment: ${safe(o.payment)}</p>
- </div><div class="actions">
- ${o.status==="Pending"?`
- <button class="btn" onclick="updateOrder(${o.id},'Accepted')">Accept</button>
- <button class="btn danger" onclick="updateOrder(${o.id},'Rejected')">Reject</button>
- <button class="btn outline" onclick="counter(${o.id})">Counter offer</button>`:""}
- ${o.status==="Accepted"?`<button class="btn" onclick="updateOrder(${o.id},'In Progress')">Start Work</button>`:""}
- ${o.status==="In Progress"?`<button class="btn" onclick="updateOrder(${o.id},'Completed')">Mark Completed</button>`:""}
- </div></div>`).join(""):'<div class="empty">No incoming deals yet.</div>');
-}
-function updateOrder(id,status){
- const o=orders.find(x=>x.id===id);
- if(!o||o.workerId!==me.id)return;
- o.status=status;persist();dashboard();toast("Order updated: "+status);
-}
-function counter(id){
- const o=orders.find(x=>x.id===id);if(!o||o.workerId!==me.id)return;
- const value=prompt("Enter your counter offer in rupees:",o.price);
- if(value===null)return;
- const price=Number(value);
- if(!Number.isFinite(price)||price<=0){toast("Enter a valid price.");return}
- o.counterPrice=price;o.status="Negotiation";persist();dashboard();toast("Counter offer sent!");
-}
-function acceptCounter(id){
- const o=orders.find(x=>x.id===id);
- if(!o||o.customerId!==me.id||o.status!=="Negotiation"||!o.counterPrice)return;
- o.price=o.counterPrice;o.counterPrice=null;o.status="Accepted";
- persist();dashboard();toast("New price accepted!");
-}
-function myServices(box){
- const list=services.filter(s=>s.workerId===me.id);
- box.innerHTML="<h2>My Services</h2><button class='btn' onclick='publish()'>+ Publish Service</button>"+
- (list.length?list.map(s=>`<div class="order"><div><b>${safe(s.title)}</b><p>₹${s.price} · ${safe(s.category)}</p></div><button class="btn danger" onclick="deleteService(${s.id})">Delete</button></div>`).join(""):'<div class="empty">You have not published a service.</div>');
-}
-function deleteService(id){
- const s=services.find(x=>x.id===id);if(!s||s.workerId!==me.id)return;
- if(!confirm("Delete this service?"))return;
- services=services.filter(x=>x.id!==id);persist();renderServices();dashboard();toast("Service deleted.");
-}
-function profile(box){
- box.innerHTML=`<h2>My Profile</h2>
- <p><b>Name:</b> ${safe(me.name)}</p><p><b>Email:</b> ${safe(me.email)}</p>
- <p><b>College:</b> ${safe(me.college)}</p><p><b>Role:</b> ${safe(me.role)}</p>
- <p><b>WhatsApp:</b> ${safe(me.phone)}</p>
- <hr><button class="btn danger" onclick="logout()">Logout</button>`;
-}
+  // Haversine formula: distance between two GPS coordinates in metres.
+  function distanceMetres(lat1, lon1, lat2, lon2) {
+    const toRad = degrees => degrees * Math.PI / 180;
+    const R = 6371000;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+      Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
 
-// ============== TEST PAYMENT + RECEIPT ==============
-function payment(id){
- const o=orders.find(x=>x.id===id);
- if(!o||o.customerId!==me.id||o.status!=="Completed"||o.payment!=="Unpaid")return;
- const result=confirm("TEST PAYMENT\n\nOrder: "+o.title+"\nAmount: ₹"+o.price+
- "\n\nPress OK to simulate SUCCESS.\nPress Cancel to simulate FAILED payment.");
- const paymentId="CKPAY-"+Date.now();
- if(result){
-  o.payment="Paid";
-  payments.unshift({id:paymentId,orderId:o.id,amount:o.price,status:"SUCCESS",date:new Date().toLocaleString()});
-  persist();dashboard();toast("Test payment successful!");
- }else{
-  payments.unshift({id:paymentId,orderId:o.id,amount:o.price,status:"FAILED",date:new Date().toLocaleString()});
-  persist();dashboard();toast("Payment failed. No money was deducted.");
- }
-}
-function receipt(id){
- const o=orders.find(x=>x.id===id);
- const p=payments.find(x=>x.orderId===id&&x.status==="SUCCESS");
- if(!o||o.customerId!==me.id||o.payment!=="Paid"||!p)return;
- const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>CampusKart Receipt</title>
- <style>body{font-family:Arial;padding:35px;color:#173c27;max-width:650px;margin:auto}
- .box{border:2px solid #9cb93c;padding:25px;border-radius:12px}
- h1{color:#386b3e}hr{border:0;border-top:1px solid #ccc}
- p{line-height:1.8}.paid{color:green;font-weight:bold}
- @media print{button{display:none}}</style></head><body>
- <div class="box"><h1>CampusKart.</h1><h2>Payment Receipt</h2>
- <p><b>Receipt:</b> CKREC-${o.id}</p>
- <p><b>Transaction:</b> ${p.id}</p><hr>
- <p><b>Service:</b> ${safe(o.title)}</p>
- <p><b>Customer:</b> ${safe(o.customerName)}</p>
- <p><b>Worker:</b> ${safe(o.workerName)}</p>
- <p><b>Date:</b> ${safe(p.date)}</p><hr>
- <h2>Amount: ₹${o.price}</h2><p class="paid">PAYMENT SUCCESSFUL · SIMULATED TEST</p>
- <p>Thank you for testing CampusKart!</p></div>
- <p><button onclick="window.print()">Print / Save as PDF</button></p></body></html>`;
- const blob=new Blob([html],{type:"text/html"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="CampusKart-Receipt-"+o.id+".html";
- document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),3000);
-}
+  function handlePosition(position) {
+    const { latitude, longitude, accuracy } = position.coords;
+    $('accuracy').textContent = Math.round(accuracy) + ' m';
+    $('shownRadius').textContent = getRadius() + ' m';
 
-// ============== STARTUP ==============
-updateNav();renderServices();
-if(me&&!users.some(u=>u.id===me.id))me=null;
-if(me){write("ck2_me",me)}
+    if (!centre) return;
+
+    const distance = distanceMetres(
+      centre.latitude, centre.longitude, latitude, longitude
+    );
+    const radius = getRadius();
+    $('distance').textContent = Math.round(distance) + ' m';
+
+    // If GPS uncertainty is larger than the boundary, warn that the result
+    // may be unreliable rather than pretending the location is precise.
+    if (accuracy > radius) {
+      showStatus('waiting', 'Low GPS accuracy', 'Your GPS uncertainty is larger than the selected radius. Move to a clearer outdoor area and try again.');
+      wasInside = null;
+      return;
+    }
+
+    const inside = distance <= radius;
+    if (inside) {
+      showStatus('inside', 'INSIDE AREA', 'You are within the allowed radius.');
+      if (wasInside !== true) beep();
+    } else {
+      showStatus('outside', 'OUTSIDE AREA', 'You are outside the allowed radius. No beep.');
+    }
+    wasInside = inside;
+  }
+
+  function locationError(error) {
+    const messages = {
+      1: 'Location permission was denied. Allow location access in your browser settings.',
+      2: 'Your location is unavailable. Check that Location/GPS is turned on.',
+      3: 'Location request timed out. Try again.'
+    };
+    $('message').textContent = messages[error.code] || 'Could not get your location.';
+    if (watchId !== null) stopTracking();
+  }
+
+  $('setLocation').addEventListener('click', () => {
+    $('message').textContent = '';
+    if (!navigator.geolocation) {
+      $('message').textContent = 'Geolocation is not supported by this browser.';
+      return;
+    }
+    try { getRadius(); } catch (e) { $('message').textContent = e.message; return; }
+    $('message').textContent = 'Getting your current location...';
+    navigator.geolocation.getCurrentPosition(position => {
+      centre = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude
+      };
+      $('centerLat').textContent = centre.latitude.toFixed(6);
+      $('centerLon').textContent = centre.longitude.toFixed(6);
+      $('start').disabled = false;
+      $('message').textContent = 'Centre location saved on this page.';
+      showStatus('waiting', 'Centre saved', 'Press Start location tracking to test the boundary.');
+    }, locationError, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  });
+
+  $('start').addEventListener('click', () => {
+    if (!centre || watchId !== null) return;
+    try { getRadius(); } catch (e) { $('message').textContent = e.message; return; }
+    if (!navigator.geolocation) {
+      $('message').textContent = 'Geolocation is not supported by this browser.';
+      return;
+    }
+    wasInside = null;
+    $('start').disabled = true;
+    $('stop').disabled = false;
+    $('message').textContent = 'Tracking location while this page remains open...';
+    watchId = navigator.geolocation.watchPosition(
+      handlePosition, locationError,
+      { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 }
+    );
+  });
+
+  function stopTracking() {
+    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+    $('start').disabled = !centre;
+    $('stop').disabled = true;
+    showStatus('waiting', 'Tracking stopped', 'Press Start location tracking to continue.');
+  }
+  $('stop').addEventListener('click', stopTracking);
+
+  $('testSound').addEventListener('click', beep);
+
+  $('radius').addEventListener('change', () => {
+    try {
+      $('shownRadius').textContent = getRadius() + ' m';
+      $('message').textContent = '';
+      wasInside = null;
+    } catch (e) {
+      $('message').textContent = e.message;
+    }
+  });
+
+  window.addEventListener('pagehide', stopTracking);
 </script>
 </body>
 </html>
