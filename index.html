@@ -1,249 +1,268 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Geofencing Beep Test</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 24px 14px;
-      font-family: Arial, sans-serif; background: #f3f6fb; color: #172033;
-      display: flex; justify-content: center; align-items: flex-start;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankit Nanda | Digital Identity</title>
+
+<!-- QR Code Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #090909;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+    padding: 35px 25px;
+    background: #111;
+    border: 1px solid #292929;
+    border-radius: 22px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+}
+
+.profile {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e7c65a, #92721b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    color: #111;
+    font-size: 35px;
+    font-weight: bold;
+    border: 3px solid #f2d77b;
+}
+
+h1 {
+    margin-top: 18px;
+    font-size: 27px;
+    letter-spacing: 1px;
+    color: #f0ce68;
+}
+
+.subtitle {
+    color: #999;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.links {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.social-link {
+    text-decoration: none;
+    color: white;
+    background: #1c1c1c;
+    border: 1px solid #333;
+    padding: 15px 18px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.social-link:hover {
+    background: #262219;
+    border-color: #d7b64f;
+    transform: translateY(-3px);
+}
+
+.icon {
+    font-size: 22px;
+    width: 28px;
+}
+
+.arrow {
+    margin-left: auto;
+    color: #d7b64f;
+}
+
+.qr-section {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #333;
+}
+
+.qr-section h3 {
+    color: #f0ce68;
+    font-size: 16px;
+}
+
+.qr-section p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+    background: white;
+    width: fit-content;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+#qrcode img {
+    display: block;
+}
+
+.qr-note {
+    color: #777;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+footer {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #666;
+}
+
+@media(max-width: 400px) {
+    .container {
+        padding: 28px 17px;
     }
-    .app {
-      width: 100%; max-width: 480px; background: white; padding: 24px;
-      border-radius: 18px; box-shadow: 0 8px 28px rgba(20,35,60,.09);
+
+    h1 {
+        font-size: 23px;
     }
-    h1 { margin: 0 0 8px; font-size: 25px; }
-    .sub { color: #657086; margin: 0 0 22px; line-height: 1.45; }
-    .field { margin: 16px 0; }
-    label { display: block; font-weight: 700; margin-bottom: 8px; }
-    input {
-      width: 100%; padding: 12px; border: 1px solid #ccd4e0;
-      border-radius: 10px; font-size: 16px;
-    }
-    button {
-      width: 100%; border: 0; border-radius: 10px; padding: 13px 15px;
-      font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 9px;
-      background: #2457d6; color: white;
-    }
-    button.secondary { background: #e9eef8; color: #1c2d50; }
-    button.stop { background: #b42318; }
-    button:disabled { opacity: .55; cursor: not-allowed; }
-    .status {
-      margin: 20px 0 12px; padding: 18px; border-radius: 13px;
-      text-align: center; background: #eef2f7; font-weight: 700;
-    }
-    .status.inside { background: #e8f8ee; color: #137333; }
-    .status.outside { background: #fff0ef; color: #b42318; }
-    .status.waiting { background: #eef2f7; color: #344054; }
-    .big { font-size: 23px; display: block; margin-bottom: 5px; }
-    .details {
-      background: #f7f9fc; border-radius: 12px; padding: 13px;
-      line-height: 1.8; font-size: 14px; overflow-wrap: anywhere;
-    }
-    .note { color: #657086; font-size: 12px; line-height: 1.5; margin-top: 16px; }
-    #message { min-height: 20px; color: #9a3412; font-size: 13px; margin-top: 10px; }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <main class="app">
-    <h1>📍 Geofencing Beep Test</h1>
-    <p class="sub">Set a centre point, choose a radius, and check whether your phone is inside the virtual boundary.</p>
 
-    <div class="field">
-      <label for="radius">Allowed radius (metres)</label>
-      <input id="radius" type="number" min="5" max="5000" value="30">
+<div class="container">
+
+    <!-- PROFILE -->
+    <div class="profile">AN</div>
+
+    <h1>ANKIT NANDA</h1>
+    <p class="subtitle">Connect with me across the internet.</p>
+
+    <!-- SOCIAL LINKS -->
+    <div class="links">
+
+        <a class="social-link"
+           href="https://www.instagram.com/your_username/"
+           target="_blank">
+            <span class="icon">📸</span>
+            Instagram
+            <span class="arrow">↗</span>
+        </a>
+
+        <a class="social-link"
+           href="https://www.facebook.com/your_username"
+           target="_blank">
+            <span class="icon">📘</span>
+            Facebook
+            <span class="arrow">↗</span>
+        </a>
+
+        <a class="social-link"
+           href="https://wa.me/910000000000"
+           target="_blank">
+            <span class="icon">💬</span>
+            WhatsApp
+            <span class="arrow">↗</span>
+        </a>
+
+        <a class="social-link"
+           href="mailto:yourmail@example.com">
+            <span class="icon">✉️</span>
+            E-mail
+            <span class="arrow">↗</span>
+        </a>
+
+        <a class="social-link"
+           href="https://www.youtube.com/@your_channel"
+           target="_blank">
+            <span class="icon">▶️</span>
+            YouTube
+            <span class="arrow">↗</span>
+        </a>
+
+        <a class="social-link"
+           href="https://x.com/your_username"
+           target="_blank">
+            <span class="icon">𝕏</span>
+            X (Twitter)
+            <span class="arrow">↗</span>
+        </a>
+
     </div>
 
-    <button id="setLocation">Set my current location as the centre</button>
-    <button id="start" disabled>Start location tracking</button>
-    <button id="stop" class="stop" disabled>Stop tracking</button>
-    <button id="testSound" class="secondary">Test beep sound</button>
+    <!-- QR CODE -->
+    <div class="qr-section">
+        <h3>SCAN TO CONNECT</h3>
+        <p>Scan this QR code to visit my digital identity.</p>
 
-    <section id="status" class="status waiting" aria-live="polite">
-      <span class="big">Not started</span>
-      Set the centre location first.
-    </section>
+        <div id="qrcode"></div>
 
-    <div class="details">
-      <div><strong>Centre latitude:</strong> <span id="centerLat">—</span></div>
-      <div><strong>Centre longitude:</strong> <span id="centerLon">—</span></div>
-      <div><strong>Your distance:</strong> <span id="distance">—</span></div>
-      <div><strong>GPS accuracy:</strong> <span id="accuracy">—</span></div>
-      <div><strong>Allowed radius:</strong> <span id="shownRadius">30 m</span></div>
+        <p class="qr-note">
+            QR code automatically uses this website's URL.
+        </p>
     </div>
-    <div id="message"></div>
-    <p class="note">
-      Keep this page open while testing. Location access generally requires HTTPS
-      (or localhost) and your permission. GPS can be less accurate indoors.
-      A beep plays when the phone enters the allowed area; it will not beep
-      continuously while you remain inside.
-    </p>
-  </main>
+
+    <footer>
+        © 2026 ANKIT NANDA | ALL RIGHTS RESERVED
+    </footer>
+
+</div>
 
 <script>
-  let centre = null;
-  let watchId = null;
-  let wasInside = null;
-  let audioContext = null;
 
-  const $ = id => document.getElementById(id);
-  const statusBox = $('status');
+// Generate QR code using current website URL
 
-  function showStatus(kind, title, detail) {
-    statusBox.className = 'status ' + kind;
-    statusBox.innerHTML = '<span class="big"></span>' + detail;
-    statusBox.querySelector('.big').textContent = title;
-  }
+const currentURL = window.location.href;
 
-  function getRadius() {
-    const value = Number($('radius').value);
-    if (!Number.isFinite(value) || value < 5 || value > 5000) {
-      throw new Error('Please enter a radius between 5 and 5000 metres.');
-    }
-    return value;
-  }
+if (currentURL.startsWith("http")) {
 
-  function beep() {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) {
-        $('message').textContent = 'This browser does not support the beep sound.';
-        return;
-      }
-      audioContext = audioContext || new AudioCtx();
-      if (audioContext.state === 'suspended') audioContext.resume();
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      oscillator.type = 'sine';
-      oscillator.frequency.value = 880;
-      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.22, audioContext.currentTime + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.28);
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-      oscillator.start();
-      oscillator.stop(audioContext.currentTime + 0.30);
-    } catch (e) {
-      $('message').textContent = 'Could not play sound. Try the Test beep button once.';
-    }
-  }
+    new QRCode(document.getElementById("qrcode"), {
+        text: currentURL,
+        width: 150,
+        height: 150,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
 
-  // Haversine formula: distance between two GPS coordinates in metres.
-  function distanceMetres(lat1, lon1, lat2, lon2) {
-    const toRad = degrees => degrees * Math.PI / 180;
-    const R = 6371000;
-    const dLat = toRad(lat2 - lat1);
-    const dLon = toRad(lon2 - lon1);
-    const a = Math.sin(dLat / 2) ** 2 +
-      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-      Math.sin(dLon / 2) ** 2;
-    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  }
+} else {
 
-  function handlePosition(position) {
-    const { latitude, longitude, accuracy } = position.coords;
-    $('accuracy').textContent = Math.round(accuracy) + ' m';
-    $('shownRadius').textContent = getRadius() + ' m';
+    document.getElementById("qrcode").innerHTML =
+        "<p style='color:black;font-size:12px;padding:10px'>Deploy website to generate your QR code.</p>";
 
-    if (!centre) return;
+}
 
-    const distance = distanceMetres(
-      centre.latitude, centre.longitude, latitude, longitude
-    );
-    const radius = getRadius();
-    $('distance').textContent = Math.round(distance) + ' m';
-
-    // If GPS uncertainty is larger than the boundary, warn that the result
-    // may be unreliable rather than pretending the location is precise.
-    if (accuracy > radius) {
-      showStatus('waiting', 'Low GPS accuracy', 'Your GPS uncertainty is larger than the selected radius. Move to a clearer outdoor area and try again.');
-      wasInside = null;
-      return;
-    }
-
-    const inside = distance <= radius;
-    if (inside) {
-      showStatus('inside', 'INSIDE AREA', 'You are within the allowed radius.');
-      if (wasInside !== true) beep();
-    } else {
-      showStatus('outside', 'OUTSIDE AREA', 'You are outside the allowed radius. No beep.');
-    }
-    wasInside = inside;
-  }
-
-  function locationError(error) {
-    const messages = {
-      1: 'Location permission was denied. Allow location access in your browser settings.',
-      2: 'Your location is unavailable. Check that Location/GPS is turned on.',
-      3: 'Location request timed out. Try again.'
-    };
-    $('message').textContent = messages[error.code] || 'Could not get your location.';
-    if (watchId !== null) stopTracking();
-  }
-
-  $('setLocation').addEventListener('click', () => {
-    $('message').textContent = '';
-    if (!navigator.geolocation) {
-      $('message').textContent = 'Geolocation is not supported by this browser.';
-      return;
-    }
-    try { getRadius(); } catch (e) { $('message').textContent = e.message; return; }
-    $('message').textContent = 'Getting your current location...';
-    navigator.geolocation.getCurrentPosition(position => {
-      centre = {
-        latitude: position.coords.latitude,
-        longitude: position.coords.longitude
-      };
-      $('centerLat').textContent = centre.latitude.toFixed(6);
-      $('centerLon').textContent = centre.longitude.toFixed(6);
-      $('start').disabled = false;
-      $('message').textContent = 'Centre location saved on this page.';
-      showStatus('waiting', 'Centre saved', 'Press Start location tracking to test the boundary.');
-    }, locationError, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
-  });
-
-  $('start').addEventListener('click', () => {
-    if (!centre || watchId !== null) return;
-    try { getRadius(); } catch (e) { $('message').textContent = e.message; return; }
-    if (!navigator.geolocation) {
-      $('message').textContent = 'Geolocation is not supported by this browser.';
-      return;
-    }
-    wasInside = null;
-    $('start').disabled = true;
-    $('stop').disabled = false;
-    $('message').textContent = 'Tracking location while this page remains open...';
-    watchId = navigator.geolocation.watchPosition(
-      handlePosition, locationError,
-      { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 }
-    );
-  });
-
-  function stopTracking() {
-    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-    watchId = null;
-    $('start').disabled = !centre;
-    $('stop').disabled = true;
-    showStatus('waiting', 'Tracking stopped', 'Press Start location tracking to continue.');
-  }
-  $('stop').addEventListener('click', stopTracking);
-
-  $('testSound').addEventListener('click', beep);
-
-  $('radius').addEventListener('change', () => {
-    try {
-      $('shownRadius').textContent = getRadius() + ' m';
-      $('message').textContent = '';
-      wasInside = null;
-    } catch (e) {
-      $('message').textContent = e.message;
-    }
-  });
-
-  window.addEventListener('pagehide', stopTracking);
 </script>
+
 </body>
 </html>
